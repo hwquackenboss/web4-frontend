@@ -7,6 +7,7 @@ export function login(email, password){
       // get the token (from the Authorization header) and put it in session storage
       // NOTE: axios uses all lowercase letters for headers!
       const authorizationHeader = resp.headers["authorization"];
+      console.log(authorizationHeader)
       const jwtToken = authorizationHeader.substring('Bearer '.length);
       sessionStorage.setItem('jwtToken', jwtToken);
       // return the user info (in the body of the response)
@@ -14,7 +15,7 @@ export function login(email, password){
       return user;
     })
     .catch(error => {
-      //console.log(error);
+      console.log(error);
       if(error.status === 401){
         throw new Error("Invalid username or password");
       }else{
